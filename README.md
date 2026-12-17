@@ -1,41 +1,56 @@
-# ❤️ Sahayaa – Shopping Made Simple
+# 🛍️ Sahayaa – Shopping Made Simple
 
-Sahayaa is a user-friendly online shopping application designed especially for elderly people and users who find traditional shopping apps difficult to use.
+### An Accessible Online Shopping Platform
 
-Our goal is to make online shopping simple and accessible through an easy interface and phone-call assistance.
+Sahayaa is a full-stack online shopping application designed to make online shopping easier for elderly people and users who may find traditional shopping applications difficult to use.
 
-## 🌟 Features
+The platform provides a simple interface for browsing products, placing orders, tracking orders, and requesting assistance.
 
-- 🛍️ Browse shopping products.
-- 🔍 Search and explore products.
-- 🛒 Add products to cart.
-- 📦 Place orders online.
-- 📱 Call for shopping assistance.
-- 📋 View customer order history.
-- 🚚 Track order status.
-- ❌ Cancel pending orders.
-- ⭐ Submit customer feedback and reviews.
-- 🔐 Admin dashboard to manage orders.
+## 🌐 Live Demo
 
-## 💻 Technologies Used
+- **Website:** https://sahayaa-shopping-app-bfnc.vercel.app/
+- **GitHub:** https://github.com/jsadashivani-web/sahayaa-shopping-app
+
+## ✨ Features
+
+### Customer Features
+- Simple and user-friendly interface.
+- Browse products by category.
+- Search and filter products.
+- Add products to cart.
+- Increase or decrease product quantities.
+- Automatic cart total calculation.
+- Place orders.
+- Track order status.
+- View order history using phone number.
+- Cancel pending orders.
+- Submit customer feedback and ratings.
+- Call-for-help feature.
+
+### Admin Features
+- View customer orders.
+- View order details.
+- Update order status.
+- Manage order progress.
+
+## 🛠️ Technologies Used
 
 **Frontend**
-- HTML
-- CSS
+- HTML5
+- CSS3
 - JavaScript
 
 **Backend**
 - Python
 - Flask
-- Flask-CORS
 
 **Database**
 - SQLite
 
-**Tools**
-- Visual Studio Code
-- Git and GitHub
-- Vercel
+**Deployment**
+- Vercel – Frontend
+- Render – Backend
+- GitHub – Source Code Management
 
 ## 📂 Project Structure
 
@@ -47,58 +62,36 @@ SAHAYAA/
 ├── track-order.html
 ├── style.css
 ├── script.js
-├── README.md
 │
 └── backend/
     ├── app.py
     ├── database.py
-    ├── requirements.txt
-    └── sahayaa.db
+    ├── sahayaa.db
+    └── requirements.txt
 ```
 
-## ⚙️ How to Run the Project
+## ⚙️ How It Works
 
-### 1. Clone the Repository
+1. Customers open the Sahayaa website.
+2. They browse products and add items to their cart.
+3. They enter their details and place an order.
+4. The Flask backend processes the order.
+5. Order information is stored in the SQLite database.
+6. Customers can track their orders.
+7. The admin dashboard allows order status updates.
 
-```bash
-git clone https://github.com/jsadashivani-web/sahayaa-shopping-app.git
-```
+## 🎯 Project Objective
 
-### 2. Open the Project
+The main objective of Sahayaa is to make online shopping more accessible and convenient for people who need a simpler shopping experience.
 
-Open the downloaded project folder in Visual Studio Code.
+## 🚀 Future Enhancements
 
-### 3. Install Backend Dependencies
+- Secure admin authentication.
+- Customer OTP verification.
+- Persistent production database.
+- Voice-assisted shopping.
+- Online payment integration.
 
-Open the terminal:
+## 👩‍💻 Developer
 
-```bash
-cd backend
-pip install -r requirements.txt
-```
-
-### 4. Start the Flask Backend
-
-```bash
-python app.py
-```
-
-### 5. Run the Frontend
-
-Open `index.html` using the VS Code Live Server extension.
-
-## 🎯 Project Goal
-
-Sahayaa aims to make online shopping easier for everyone, especially people who are not comfortable using complicated mobile applications.
-
-## 👩‍💻 Developed By
-
-**Jakkula Sadashivani**
-
-GitHub: https://github.com/jsadashivani-web
-
-LinkedIn: https://linkedin.com/in/jakkula-sadashivani-194a8b38a
-
----
-
-*Making shopping simple, accessible, and convenient for everyone. ❤️*
+Developed as a full-stack web development project using HTML, CSS, JavaScript, Python Flask, and SQLite.
