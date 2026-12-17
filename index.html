@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sahayaa | Shopping Made Simple</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            Sahayaa<span>.</span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#products">Products</a>
+            <a href="#cart">My Cart</a>
+            <a href="#trackOrder">Track Order</a>
+            <a href="#help">Get Help</a>
+        </nav>
+
+        <a href="tel:+9175699732432" class="call-button">
+            📞 Call for Help
+        </a>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                Shopping made easier for everyone
+            </span>
+
+            <h1>
+                Shopping Made Simple for <span>Everyone.</span>
+            </h1>
+
+            <p>
+                Shop from the comfort of your home.
+                Don't know how to use online shopping?
+                We are just a phone call away.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#products" class="primary-button">
+                    Start Shopping
+                </a>
+
+                <a href="#help" class="secondary-button">
+                    Need Help?
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORIES -->
+    <section class="categories-section" id="categories">
+
+        <div class="section-heading">
+
+            <p class="small-heading">EXPLORE CATEGORIES</p>
+
+            <h2>What Would You Like to Shop For?</h2>
+
+            <p>Choose a category to find the things you need.</p>
+
+        </div>
+
+        <div class="category-container">
+
+            <button class="category-card" data-category="Clothing">
+
+                <div class="category-icon">👗</div>
+
+                <h3>Sarees & Clothing</h3>
+
+                <p>Clothes for every occasion.</p>
+
+            </button>
+
+            <button class="category-card" data-category="Groceries">
+
+                <div class="category-icon">🛒</div>
+
+                <h3>Groceries</h3>
+
+                <p>Daily essentials for your home.</p>
+
+            </button>
+
+            <button class="category-card" data-category="Home">
+
+                <div class="category-icon">🏠</div>
+
+                <h3>Home Essentials</h3>
+
+                <p>Everything you need at home.</p>
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRODUCTS -->
+    <section class="products-section" id="products">
+
+        <div class="section-heading">
+
+            <p class="small-heading">OUR PRODUCTS</p>
+
+            <h2>Shop Your Favourite Products</h2>
+
+            <p>Choose the products you need and add them to your cart.</p>
+
+        </div>
+
+        <div class="search-container">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search products..."
+                aria-label="Search products"
+            >
+
+        </div>
+
+        <div class="filter-container">
+
+            <button class="filter-button active" data-category="All">
+                All Products
+            </button>
+
+            <button class="filter-button" data-category="Clothing">
+                Sarees & Clothing
+            </button>
+
+            <button class="filter-button" data-category="Groceries">
+                Groceries
+            </button>
+
+            <button class="filter-button" data-category="Home">
+                Home Essentials
+            </button>
+
+        </div>
+
+        <div id="productContainer" class="product-grid"></div>
+
+        <p id="emptyMessage" class="empty-message">
+            No products found.
+        </p>
+
+    </section>
+
+
+    <!-- SHOPPING CART -->
+    <section class="cart-section" id="cart">
+
+        <div class="section-heading">
+
+            <p class="small-heading">YOUR SHOPPING</p>
+
+            <h2>🛒 Your Shopping Cart</h2>
+
+            <p>Review your selected products.</p>
+
+        </div>
+
+        <div class="cart-box">
+
+            <div id="cartContainer"></div>
+
+            <div class="cart-summary">
+
+                <h3 id="totalPrice">Total: ₹0</h3>
+
+                <button id="checkoutButton" class="checkout-button">
+                    Place Order
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- CUSTOMER CHECKOUT FORM -->
+        <div id="checkoutForm" style="display: none;">
+
+            <h3>Enter Delivery Details</h3>
+
+            <form id="customerOrderForm">
+
+                <label for="customerName">Customer Name</label>
+
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Enter your name"
+                    required
+                >
+
+                <label for="customerPhone">Phone Number</label>
+
+                <input
+                    type="tel"
+                    id="customerPhone"
+                    placeholder="Enter 10-digit phone number"
+                    pattern="[0-9]{10}"
+                    required
+                >
+
+                <label for="customerAddress">Delivery Address</label>
+
+                <textarea
+                    id="customerAddress"
+                    placeholder="Enter your full address"
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Confirm Order
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- TRACK MY ORDER -->
+    <section class="cart-section" id="trackOrder">
+
+        <div class="section-heading">
+
+            <p class="small-heading">ORDER TRACKING</p>
+
+            <h2>📦 Track Your Order</h2>
+
+            <p>Enter your Order ID to check your order status.</p>
+
+        </div>
+
+        <div class="cart-box">
+
+            <form id="trackOrderForm">
+
+                <label for="trackOrderId">Enter Your Order ID</label>
+
+                <input
+                    type="number"
+                    id="trackOrderId"
+                    placeholder="Example: 10"
+                    min="1"
+                    required
+                >
+
+                <button type="submit" class="checkout-button">
+                    Track Order
+                </button>
+
+            </form>
+
+            <div id="trackingResult" style="display: none;">
+
+                <h3>Order Details</h3>
+
+                <p>Order ID: <span id="trackedOrderId"></span></p>
+
+                <p>Total Amount: ₹<span id="trackedTotal"></span></p>
+
+                <p>Status: <span id="trackedStatus"></span></p>
+
+                <p>Order Date: <span id="trackedDate"></span></p>
+
+            </div>
+
+            <p id="trackingMessage"></p>
+
+        </div>
+
+    </section>
+
+    <!-- CUSTOMER ORDER HISTORY -->
+<section class="order-history" id="orderHistory">
+<span class="section-subtitle">MY ORDER HISTORY</span>
+    <h2>
+    My Orders
+    <span id="orderNotificationCount" class="notification-count">0</span>
+</h2>
+    <p>Enter your phone number to view your previous orders.</p>
+
+    <form id="orderHistoryForm">
+
+        <input
+            type="tel"
+            id="historyPhone"
+            placeholder="Enter your phone number"
+            required
+        >
+
+        <button type="submit">View My Orders</button>
+
+    </form>
+
+    <div id="orderHistoryResults"></div>
+
+</section>
+
+<!-- CUSTOMER FEEDBACK -->
+<section class="feedback-section" id="feedback">
+
+    <span class="section-subtitle">WE VALUE YOUR OPINION</span>
+
+    <h2>Share Your Feedback ⭐</h2>
+
+    <p>Tell us about your shopping experience with Sahayaa.</p>
+
+    <form id="feedbackForm">
+
+        <input
+            type="text"
+            id="feedbackName"
+            placeholder="Enter your name"
+            required
+        >
+        <input
+    type="tel"
+    id="feedbackPhone"
+    placeholder="Enter your phone number"
+    required
+>
+
+        <select id="feedbackRating" required>
+            <option value="">Select your rating</option>
+            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+            <option value="4">⭐⭐⭐⭐ Very Good</option>
+            <option value="3">⭐⭐⭐ Good</option>
+            <option value="2">⭐⭐ Needs Improvement</option>
+            <option value="1">⭐ Poor</option>
+        </select>
+
+
+
+        <!-- CUSTOMER REVIEWS -->
+<section class="reviews-section" id="customerReviews">
+
+    <span class="section-subtitle">CUSTOMER EXPERIENCES</span>
+
+    <h2>What Our Customers Say ❤️</h2>
+
+    <div id="reviewsContainer">
+        Loading reviews...
+    </div>
+
+</section>
+
+        <textarea
+            id="feedbackReview"
+            placeholder="Write your feedback here..."
+            required
+        ></textarea>
+
+        <button type="submit">Submit Feedback</button>
+
+    </form>
+
+    <div id="feedbackMessage"></div>
+
+</section>
+
+
+
+    <!-- HELP SECTION -->
+    <section class="help-section" id="help">
+
+        <div class="help-content">
+
+            <span class="help-icon">📞</span>
+
+            <h2>Need Help With Shopping?</h2>
+
+            <p>
+                Don't worry if online shopping is difficult.
+                Our shopping assistant is here to help you.
+                Call us, tell us what you need, and we will guide you.
+            </p>
+
+            <a href="tel:+919999999999" class="help-button">
+                📞 Call Our Shopping Assistant
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h2>Sahayaa<span>.</span></h2>
+
+        <p>Shopping Made Simple for Everyone.</p>
+
+        <p class="copyright">
+            © 2026 Sahayaa. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

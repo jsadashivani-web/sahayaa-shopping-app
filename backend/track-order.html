@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sahayaa | Track Your Order</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 80px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #087f5b;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #087f5b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #066b4c;
+        }
+
+        #result {
+            margin-top: 25px;
+            text-align: left;
+            line-height: 2;
+        }
+
+        .status {
+            color: #087f5b;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Sahayaa</h1>
+
+        <h2>Track Your Order</h2>
+
+        <p>Enter your Order ID to check your order status.</p>
+
+        <input
+            type="number"
+            id="orderId"
+            placeholder="Enter Order ID"
+            min="1"
+        >
+
+        <br>
+
+        <button onclick="trackOrder()">Track My Order</button>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+
+        async function trackOrder() {
+
+            const orderId = document.getElementById("orderId").value;
+            const result = document.getElementById("result");
+
+            if (!orderId || Number(orderId) <= 0) {
+                result.innerHTML = '<p class="error">Please enter a valid Order ID.</p>';
+                return;
+            }
+
+            result.textContent = "Checking your order...";
+
+            try {
+
+                const response = await fetch(
+                    `http://127.0.0.1:5000/track-order/${orderId}`
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Order not found");
+                }
+
+                result.innerHTML = `
+                    <hr>
+                    <h3>Order Details</h3>
+                    <p><strong>Order ID:</strong> ${data.order_id}</p>
+                    <p><strong>Total Amount:</strong> ₹${data.total}</p>
+                    <p><strong>Order Date:</strong> ${data.created_at}</p>
+                    <p><strong>Order Status:</strong>
+                        <span class="status">${data.status}</span>
+                    </p>
+                `;
+
+            } catch (error) {
+
+                result.innerHTML =
+                    `<p class="error">${error.message}</p>`;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

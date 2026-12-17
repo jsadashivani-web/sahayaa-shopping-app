@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sahayaa Admin Dashboard</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f9;
+        margin: 0;
+        padding: 20px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #263238;
+    }
+
+    #message {
+        text-align: center;
+        font-weight: bold;
+        margin: 20px;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        overflow-x: auto;
+    }
+
+    button, select {
+        padding: 8px 12px;
+        margin: 4px;
+        cursor: pointer;
+    }
+
+    button {
+        background-color: #087f5b;
+        color: white;
+        border: none;
+        border-radius: 5px;
+    }
+
+    button:hover {
+        background-color: #066b4c;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 900px;
+    }
+
+    th, td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: center;
+    }
+
+    th {
+        background-color: #087f5b;
+        color: white;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+
+    .refresh {
+        margin-bottom: 15px;
+    }
+</style>
+
+
+\</head>
+
+\<body>
+
+
+<h1>Sahayaa Admin Dashboard</h1>
+
+<div class="container">
+
+    <button class="refresh" onclick="loadOrders()">
+        Refresh Orders
+    </button>
+
+    <p id="message">Loading orders...</p>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Order Details</th>
+            </tr>
+        </thead>
+
+        <tbody id="ordersTable"></tbody>
+
+    </table>
+
+</div>
+
+<script>
+
+    const API_URL = "http://127.0.0.1:5000";
+
+    async function loadOrders() {
+
+        const message = document.getElementById("message");
+        const table = document.getElementById("ordersTable");
+
+        message.textContent = "Loading orders...";
+        table.innerHTML = "";
+
+        try {
+
+            const response = await fetch(`${API_URL}/admin/orders`);
+
+            if (!response.ok) {
+                throw new Error("Unable to load orders");
+            }
+
+            const orders = await response.json();
+
+            if (orders.length === 0) {
+                message.textContent = "No orders available yet.";
+                return;
+            }
+
+            message.textContent = "Total Orders: " + orders.length;
+
+            orders.forEach(function(order) {
+
+                const row = document.createElement("tr");
+
+                const values = [
+                    order.order_id,
+                    order.customer_name,
+                    order.phone,
+                    order.address,
+                    "₹" + order.total
+                ];
+
+                values.forEach(function(value) {
+
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+                    row.appendChild(cell);
+
+                });
+
+                // Status dropdown
+
+                const statusCell = document.createElement("td");
+                const dropdown = document.createElement("select");
+
+                ["Pending", "Confirmed", "Delivered"].forEach(function(status) {
+
+                    const option = document.createElement("option");
+
+                    option.value = status;
+                    option.textContent = status;
+
+                    if (status === order.status) {
+                        option.selected = true;
+                    }
+
+                    dropdown.appendChild(option);
+
+                });
+
+                // Update button
+
+                const updateButton = document.createElement("button");
+
+                updateButton.textContent = "Update";
+
+                updateButton.onclick = async function() {
+
+                    try {
+
+                        const updateResponse = await fetch(
+                            `${API_URL}/admin/orders/${order.order_id}`,
+                            {
+                                method: "PATCH",
+                                headers: {
+                                    "Content-Type": "application/json"
+                                },
+                                body: JSON.stringify({
+                                    status: dropdown.value
+                                })
+                            }
+                        );
+
+                        const result = await updateResponse.json();
+
+                        if (!updateResponse.ok) {
+                            throw new Error(result.error || "Update failed");
+                        }
+
+                        alert("Order status updated successfully!");
+
+                        loadOrders();
+
+                    } catch (error) {
+
+                        alert("Error: " + error.message);
+
+                    }
+
+                };
+
+                statusCell.appendChild(dropdown);
+                statusCell.appendChild(updateButton);
+
+                row.appendChild(statusCell);
+
+                // View Items button
+
+                const itemsCell = document.createElement("td");
+                const viewButton = document.createElement("button");
+
+                viewButton.textContent = "View Items";
+
+                viewButton.onclick = function() {
+
+                    let itemDetails =
+                        "Order ID: " + order.order_id + "\n\n";
+
+                    if (order.items && order.items.length > 0) {
+
+                        order.items.forEach(function(item) {
+
+                            itemDetails +=
+                                "Product: " + item.product_name + "\n" +
+                                "Quantity: " + item.quantity + "\n" +
+                                "Price: ₹" + item.price + "\n\n";
+
+                        });
+
+                    } else {
+
+                        itemDetails += "No items found.";
+
+                    }
+
+                    alert(itemDetails);
+
+                };
+
+                itemsCell.appendChild(viewButton);
+                row.appendChild(itemsCell);
+
+                table.appendChild(row);
+
+            });
+
+        } catch (error) {
+
+            message.textContent = "Error: " + error.message;
+
+        }
+
+    }
+
+    // Load orders when page opens
+
+    loadOrders();
+
+</script>
+
+
+</body>
+
+</html>
